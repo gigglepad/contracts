@@ -1,0 +1,35 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc = "0.8.26"
+evm_version = "cancun"
+via_ir = true
+optimizer = true
+optimizer_runs = 800
+bytecode_hash = "none"
+cbor_metadata = false
+fs_permissions = [{ access = "read-write", path = "./deployments" }, { access = "read", path = "./out" }]
+
+dynamic_test_linking = true
+# Each call in a test is its own transaction, as on the real chain.
+isolate = true
+# Uniswap's PoolManager (used only in tests) needs its original optimizer setting to compile.
+additional_compiler_profiles = [{ name = "uniswap", via_ir = true, optimizer_runs = 44444444 }]
+compilation_restrictions = [{ paths = "lib/v4-core/src/PoolManager.sol", optimizer_runs = 44444444 }]
+
+[profile.default.fuzz]
+runs = 256
+
+[profile.default.invariant]
+runs = 32
+depth = 60
+fail_on_revert = false
+
+[fmt]
+line_length = 110
+
+[lint]
+lint_on_build = false
