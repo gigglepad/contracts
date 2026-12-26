@@ -2,7 +2,7 @@
 
 The smart contracts behind [GigglePad](https://gigglepad.fun), a coin launchpad on BNB Smart Chain. Half of every launch fee goes to Giggle Academy, which teaches children for free.
 
-**Launches are not open yet.** GigglePad's own coin launches first. After that, launches open for everyone, and the contract has no way to close them again.
+**Launches are open for everyone** at [gigglepad.fun/launch](https://gigglepad.fun/launch), since 26 December 2026. The contract has no way to close them again.
 
 ## What a launch does
 
@@ -37,7 +37,8 @@ Every launch also creates a `GiggleToken`, the coin itself. Locks and groups kee
 - Send donated BNB anywhere but the wallet on [Giggle Academy's support page](https://giggleacademy.com/support-us). `GiggleDonations` has no owner, no withdraw function and no way to change that address
 - Change the half of each launch fee that goes to Giggle Academy
 - End a lock early in `GiggleLocker`
-- Close launches again after they have opened
+- Close launches again
+- Name another coin as GigglePad's own
 
 ## What the owner can do
 
@@ -45,14 +46,15 @@ Every launch also creates a `GiggleToken`, the coin itself. Locks and groups kee
 - Change GigglePad's share of trading fees, from 1% to 100% of the fee, for future trades
 - Change how that share is divided. This includes Giggle Academy's part of trading fees, which can go down to zero. The half of launch fees can't
 - Change the BNB price feed, and the list of assets that people can pay with or be paid in
-- Open launches for everyone, once, and name GigglePad's own token, once
 - Change the wallet that receives GigglePad's part
 
 The current numbers are on the [transparency page](https://gigglepad.fun/transparency), read live from the contracts.
 
 ## GigglePad's own coin
 
-After the creator's first buy, which is part of the launch itself, no wallet can buy past 3.5% of the supply. The limit is fixed in the coin. It doesn't limit selling or sending, and one person can use several wallets. Coins launched after launches open have no limit.
+GigglePad (GPAD) is [`0xe7aFE9b928A564b8af81A453CCa0CAf9ad91991E`](https://bscscan.com/token/0xe7aFE9b928A564b8af81A453CCa0CAf9ad91991E). The treasury contract names it as GigglePad's own coin, and that can't be changed.
+
+After the creator's first buy, which is part of the launch itself, no wallet can buy past 3.5% of the supply. The limit is fixed in the coin. It doesn't limit selling or sending, and one person can use several wallets. Coins launched since launches opened have no limit.
 
 ## Build and test
 
@@ -71,7 +73,7 @@ The first command takes a while, because it also fetches the libraries' own libr
 ## Before you use this
 
 - These contracts have not been audited by a professional firm. Smart contracts can have mistakes, and mistakes on a blockchain usually can't be reversed.
-- Anyone can launch a coin once launches open, and we don't check them. Most coins lose most of their value.
+- Anyone can launch a coin, and we don't check them. Most coins lose most of their value.
 - GigglePad is an independent project. It is not affiliated with or endorsed by Giggle Academy, BNB Chain, Uniswap or PancakeSwap.
 
 Found a security problem? Please don't post it in public. Write to [padgiggle@gmail.com](mailto:padgiggle@gmail.com).
